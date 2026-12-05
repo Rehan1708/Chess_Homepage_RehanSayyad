@@ -40,6 +40,7 @@ const authModal = document.getElementById("auth-modal");
 const closeModalBtn = document.getElementById("close-modal");
 const modalHeading = document.getElementById("modal-heading");
 const emailField = document.getElementById("email-field");
+const emailInput = document.getElementById("email-input");
 const submitAuthBtn = document.getElementById("submit-auth-btn");
 const authForm = document.getElementById("auth-form");
 
@@ -53,11 +54,13 @@ function openAuthModal(mode) {
     isLoginMode = true;
     modalHeading.textContent = "Log In to KnightZone";
     emailField.classList.add("hidden");
+    emailInput.required = false;
     submitAuthBtn.textContent = "Log In";
   } else {
     isLoginMode = false;
     modalHeading.textContent = "Create Free Account";
     emailField.classList.remove("hidden");
+    emailInput.required = true;
     submitAuthBtn.textContent = "Sign Up";
   }
 }
@@ -107,7 +110,7 @@ authForm.addEventListener("submit", function (event) {
   authModal.classList.add("hidden");
 });
 
-// Play Now & Bot & Guest Buttons
+// Play Now, Bot Practice, and Guest Buttons
 document.getElementById("play-now-btn").addEventListener("click", function () {
   showMessage("Match ready! Try making your first move on the board below.");
   document.getElementById("board-preview").scrollIntoView({ behavior: "smooth" });
